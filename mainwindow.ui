@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>640</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>NetControl Pro</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>960</width>
+      <height>600</height>
+     </rect>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="tab_subscribers">
+     <attribute name="title">
+      <string>Абоненти</string>
+     </attribute>
+     <widget class="QLabel" name="label_search">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>60</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Пошук:</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_searchSub">
+      <property name="geometry">
+       <rect>
+        <x>75</x>
+        <y>10</y>
+        <width>220</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="placeholderText">
+       <string>ПІБ абонента...</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="tableSubscribers">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>48</y>
+        <width>955</width>
+        <height>490</height>
+       </rect>
+      </property>
+      <property name="editTriggers">
+       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>ПІБ</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Тариф</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Телефон</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Дата договору</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Сума платежів (грн)</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Баланс (грн)</string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QPushButton" name="pushButton">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>543</y>
+        <width>140</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Додати абонента</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_2">
+      <property name="geometry">
+       <rect>
+        <x>165</x>
+        <y>543</y>
+        <width>120</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Видалити</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_tariffs">
+     <attribute name="title">
+      <string>Тарифи</string>
+     </attribute>
+     <widget class="QTableWidget" name="tableTariffs">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>955</width>
+        <height>540</height>
+       </rect>
+      </property>
+      <property name="editTriggers">
+       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Назва тарифу</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Швидкість (Мбіт/с)</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Ціна (грн/міс)</string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QPushButton" name="pushButton_addTariff">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>545</y>
+        <width>140</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Додати тариф</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_delTariff">
+      <property name="geometry">
+       <rect>
+        <x>165</x>
+        <y>545</y>
+        <width>140</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Видалити тариф</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_payments">
+     <attribute name="title">
+      <string>Платежі</string>
+     </attribute>
+     <widget class="QLabel" name="label_filterUser">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>120</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Фільтр за користувачем:</string>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="comboBox_filterUser">
+      <property name="geometry">
+       <rect>
+        <x>140</x>
+        <y>10</y>
+        <width>200</width>
+        <height>26</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="tablePayments">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>48</y>
+        <width>955</width>
+        <height>492</height>
+       </rect>
+      </property>
+      <property name="editTriggers">
+       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Абонент</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Сума (грн)</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Дата платежу</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Користувач</string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QPushButton" name="pushButton_addPayment">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>545</y>
+        <width>140</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Додати платіж</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_users">
+     <attribute name="title">
+      <string>Користувачі</string>
+     </attribute>
+     <widget class="QTableWidget" name="tableUsers">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>955</width>
+        <height>540</height>
+       </rect>
+      </property>
+      <property name="editTriggers">
+       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+      </property>
+      <column>
+       <property name="text">
+        <string>ID</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Логін</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Роль</string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QPushButton" name="pushButton_addUser">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>545</y>
+        <width>140</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Додати користувача</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_delUser">
+      <property name="geometry">
+       <rect>
+        <x>165</x>
+        <y>545</y>
+        <width>140</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Видалити</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>960</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu_file">
+    <property name="title">
+     <string>Файл</string>
+    </property>
+    <addaction name="action_exportUsers"/>
+   </widget>
+   <widget class="QMenu" name="menu_help">
+    <property name="title">
+     <string>Довідка</string>
+    </property>
+    <addaction name="action_4"/>
+   </widget>
+   <addaction name="menu_file"/>
+   <addaction name="menu_help"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="action_exportUsers">
+   <property name="text">
+    <string>Експорт користувачів у TXT</string>
+   </property>
+  </action>
+  <action name="action_4">
+   <property name="text">
+    <string>Про програму</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
